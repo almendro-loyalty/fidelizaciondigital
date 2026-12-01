@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { CORREO } from '../data/site';
+---
+<Base
+  title="Sobre nosotros · Doble Check"
+  description="Quién hace Doble Check, cómo escribimos los tutoriales de fidelización digital y cómo hacemos las recomendaciones."
+  path="/sobre-nosotros/"
+>
+  <article class="prosa">
+    <span class="kicker">Quiénes somos</span>
+    <h1>Quiénes somos</h1>
+    <p>Doble Check es un sitio hecho por un equipo editorial que escribe tutoriales para negocios pequeños de América Latina que venden por WhatsApp y redes. Escribimos como la compañera que ya lo probó en su local: directo, paso a paso y sin tecnicismos.</p>
+    <p class="propiedad"></p>
+    <h2>Qué encuentras aquí</h2>
+    <ul>
+      <li>Tutoriales en forma de chat: <a href="/listas-de-difusion-whatsapp-business/">listas de difusión</a>, <a href="/whatsapp-business-para-fidelizar-clientes/">WhatsApp Business</a>, <a href="/como-pedir-resenas-en-google/">reseñas en Google</a>, <a href="/mensajes-de-cumpleanos-para-clientes/">mensajes de cumpleaños</a> y <a href="/tarjeta-de-lealtad-en-el-celular/">tarjeta de lealtad en el celular</a>.</li>
+      <li>Mensajes listos para copiar y adaptar a tu voz.</li>
+    </ul>
+    <h2>Cómo escribimos</h2>
+    <ul>
+      <li><b>No inventamos datos.</b> Sin estadísticas de relleno ni testimonios. Donde un dato depende de una app (sus límites, sus menús, sus políticas), te decimos dónde comprobarlo.</li>
+      <li><b>Los números son cuentas de ejemplo</b>, marcadas como tales y en tu moneda.</li>
+      <li><b>Cada paso se puede hacer hoy.</b> Si un paso necesita algo que quizá no tienes, lo decimos al principio.</li>
+    </ul>
+    <h2>Cómo hacemos las recomendaciones</h2>
+    <p>Cuando recomendamos una herramienta, la nombramos, contamos también lo que no tiene y marcamos el enlace como patrocinado. Los tutoriales sirven aunque nunca uses lo que recomendamos.</p>
+    <h2>Contacto</h2>
+    <p>¿Un paso ya no coincide con lo que ves en la app? Escríbenos a <a href={`mailto:${CORREO}`}>{CORREO}</a> y lo corregimos.</p>
+  </article>
+</Base>

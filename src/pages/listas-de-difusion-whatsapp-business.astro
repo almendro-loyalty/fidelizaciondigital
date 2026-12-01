@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/listas-de-difusion-whatsapp-business/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Listas de difusión', path }];
+const pasos = [
+  { name: 'Ponle nombre a tu negocio en el mensaje', text: 'Empieza cada difusión diciendo quién escribe, aunque el cliente tenga tu número guardado.' },
+  { name: 'Elige a quién le escribes', text: 'Una lista por grupo de clientes: frecuentes, los que hace tiempo no vienen, los de un producto.' },
+  { name: 'Decide qué les cuentas', text: 'Una sola cosa por mensaje: una novedad, una promoción para quien vuelve, un recordatorio o un agradecimiento.' },
+  { name: 'Fija cuántas difusiones al mes', text: 'Pocas y con algo que valga la pena. Anota los días para no improvisar.' },
+  { name: 'Cierra con la salida', text: 'Di cómo dejar de recibir tus mensajes y respeta a quien lo pida.' },
+];
+const faq = [
+  { q: '¿Cuál es la diferencia entre una lista de difusión y un grupo?', a: 'En un grupo todos ven los mensajes y las respuestas de todos. En una lista de difusión cada persona recibe tu mensaje como un chat individual y, si responde, te responde solo a ti.' },
+  { q: '¿Por qué a algunos clientes no les llega mi difusión?', a: 'La ayuda de la app explica que una difusión solo llega a quien tiene tu número guardado en sus contactos. Pide que te guarden al tomar el primer pedido y comprueba en el centro de ayuda de WhatsApp que la regla siga igual.' },
+  { q: '¿Cuántas personas caben en una lista?', a: 'La app pone un tope de contactos por lista y puede cambiarlo. Lo ves al crear la lista o en su centro de ayuda. Si tienes más clientes, divídelos por grupo: también te sirve para mandar mensajes más relevantes.' },
+  { q: '¿Cada cuánto debo mandar una difusión?', a: 'Lo suficiente para que te recuerden y no tanto como para que te silencien. Empieza con pocas al mes, mira cuántas respuestas y cuántas bajas recibes, y ajusta.' },
+];
+---
+<Base
+  title="Listas de difusión en WhatsApp Business: tutorial en chat"
+  description="Cómo usar las listas de difusión de WhatsApp Business para que tus clientes vuelvan: a quién escribir, qué decir, cada cuánto y un mensaje para copiar."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo armar una lista de difusión en WhatsApp Business', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <div class="cabeza">
+    <span class="kicker">Tutorial · 5 pasos</span>
+    <h1>Listas de difusión de WhatsApp Business: tu primera difusión, paso a paso</h1>
+  </div>
+  <p class="lead">Contesta cinco mensajes y te devolvemos la difusión lista para copiar, con su largo y los días de envío del mes.</p>
+
+  <section class="tool" aria-label="Armador de difusión en forma de chat">
+    <form class="fono" id="df" novalidate>
+      <span class="nota" aria-live="polite" id="df-nota">✓✓ 0/5</span>
+      <div class="fono-top"><i aria-hidden="true">✓</i>Tutorial · tu primera difusión</div>
+      <ol class="chat">
+        <li class="msg" data-p="1"><b class="n">Paso 1</b>¿Cómo se llama tu negocio? Va al inicio del mensaje para que sepan quién escribe. <span class="meta"><i class="tic">✓✓</i></span></li>
+        <li class="resp"><label for="neg">Tu respuesta</label><input id="neg" type="text" maxlength="40" value="Mi Panadería" autocomplete="off"></li>
+        <li class="msg" data-p="2"><b class="n">Paso 2</b>¿A quién le escribes en esta lista? Una lista por grupo: así el mensaje le sirve a todos los que lo reciben. <span class="meta"><i class="tic">✓✓</i></span></li>
+        <li class="resp"><label for="aqui">Tu respuesta</label>
+          <select id="aqui">
+            <option value="frecuentes" selected>Clientes frecuentes</option>
+            <option value="perdidos">Clientes que hace tiempo no vienen</option>
+            <option value="todos">Todos mis clientes</option>
+            <option value="producto">Los que compran un producto concreto</option>
+          </select></li>
+        <li class="msg" data-p="3"><b class="n">Paso 3</b>¿Qué les cuentas? Una sola cosa por mensaje. <span class="meta"><i class="tic">✓✓</i></span></li>
+        <li class="resp"><label for="que">Tipo de mensaje</label>
+          <select id="que">
+            <option value="novedad" selected>Una novedad</option>
+            <option value="vuelve">Algo para quien vuelve</option>
+            <option value="recordatorio">Un recordatorio</option>
+            <option value="gracias">Un agradecimiento</option>
+          </select>
+          <label for="det">En pocas palabras</label><input id="det" type="text" maxlength="90" value="desde el lunes hay pan de masa madre" autocomplete="off"></li>
+        <li class="msg" data-p="4"><b class="n">Paso 4</b>¿Cuántas difusiones vas a mandar al mes a esta lista? <span class="meta"><i class="tic">✓✓</i></span></li>
+        <li class="resp"><label for="mes">Difusiones al mes</label><input id="mes" type="number" inputmode="numeric" min="1" max="8" step="1" value="2"></li>
+        <li class="msg" data-p="5"><b class="n">Paso 5</b>Última: ¿qué premio le das al cliente que vuelve, y cada cuántas visitas? Lo mencionamos al final, sin presionar. <span class="meta"><i class="tic">✓✓</i></span></li>
+        <li class="resp"><label for="premio">Premio</label><input id="premio" type="text" maxlength="40" value="1 pan dulce gratis" autocomplete="off">
+          <label for="visitas">Visitas para el premio</label><input id="visitas" type="number" inputmode="numeric" min="2" max="30" step="1" value="10">
+          <button type="submit" class="btn">Armar mi difusión</button></li>
+      </ol>
+      <div id="df-out" aria-live="polite" hidden>
+        <div class="msg leido">
+          <b class="n">Tu difusión, lista para copiar</b>
+          <p class="salida" id="o-msg"></p>
+          <div class="cifras">
+            <div><b id="o-car">0</b>caracteres</div>
+            <div><b id="o-pal">0</b>palabras</div>
+            <div><b id="o-mes">0</b>al mes</div>
+          </div>
+          <p id="o-dias"></p>
+          <p id="o-lista"></p>
+          <span class="meta"><button type="button" class="btn sec mini" id="o-copiar">Copiar mensaje</button><i class="tic">✓✓</i></span>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <Transicion campaign="listas-de-difusion-whatsapp-business" titulo="Tu difusión ya invita a volver. ¿Dónde lleva la cuenta tu cliente?" id="transicion" oculto>
+    <p slot="dato" class="dato" id="t-dato"></p>
+    <Fragment slot="chip">
+      <p class="aim">Usa estos datos en el registro:</p>
+      <div class="aim-chip"><span id="t-chip">Mi Panadería · 10 sellos · 1 pan dulce gratis</span><button type="button" class="btn sec mini" id="t-copiar">Copiar</button></div>
+    </Fragment>
+  </Transicion>
+
+  <article class="prosa">
+    <h2>Qué es una lista de difusión (y qué no es)</h2>
+    <p>Una lista de difusión de WhatsApp Business es un grupo de contactos que tú armas para mandarles el mismo mensaje de una vez. La diferencia con un grupo es lo que la hace útil para un negocio: <b>cada persona recibe tu mensaje como un chat individual</b>. Nadie ve quién más está en la lista y, si alguien responde, te responde solo a ti. Para el cliente se siente como un mensaje directo, no como un grupo ruidoso.</p>
+    <div class="ojo"><b>Comprueba esto en la app:</b> la ayuda de WhatsApp explica que una difusión solo le llega a quien tiene tu número guardado en sus contactos, y que cada lista tiene un tope de contactos. Esas reglas pueden cambiar: revisa su centro de ayuda antes de planear tu primera difusión.</div>
+
+    <h2>Antes de crear la lista: que te guarden el número</h2>
+    <p>Si tu cliente no te tiene guardado, tu difusión no le llega. Por eso el paso cero está en el mostrador o en el primer pedido:</p>
+    <ul>
+      <li>Al confirmar un pedido por chat, termina con: «Guárdanos como <i>tu negocio</i> para recibir las novedades».</li>
+      <li>En el local, pon el número junto a la caja con la misma frase.</li>
+      <li>Pide permiso: «¿Te puedo mandar las novedades por aquí? Son pocas al mes». Quien dice que sí, entra a la lista; quien dice que no, no.</li>
+    </ul>
+
+    <h2>Cómo dividir a tus clientes en listas</h2>
+    <p>Una sola lista con todos es la forma más rápida de mandar mensajes que a la mitad no le interesan. Divide por lo que sabes de cada cliente. Las <a href="/whatsapp-business-para-fidelizar-clientes/">etiquetas de WhatsApp Business</a> te ayudan a marcarlos mientras chateas.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Lista</th><th>Para qué sirve</th><th>Qué le mandas</th></tr></thead>
+      <tbody>
+        <tr><td>Frecuentes</td><td>Agradecer y adelantar novedades.</td><td>«Ustedes se enteran primero».</td></tr>
+        <tr><td>Hace tiempo no vienen</td><td>Recordarles que existes.</td><td>Algo concreto para su próxima visita.</td></tr>
+        <tr><td>Por producto</td><td>Avisar solo a quien le interesa.</td><td>Cuándo vuelve el producto que compran.</td></tr>
+        <tr><td>Nuevos del mes</td><td>Dar la bienvenida.</td><td>Cómo funciona tu tarjeta de lealtad.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Qué escribir: la estructura de un buen mensaje</h2>
+    <ol class="pasos">
+      <li><b>Quién escribe.</b> El nombre de tu negocio en la primera línea.</li>
+      <li><b>Una sola noticia.</b> Si tienes tres cosas que contar, son tres mensajes en tres semanas distintas.</li>
+      <li><b>Por qué le importa a quien lo lee.</b> No «tenemos pan nuevo», sino «el pan que preguntaste ya está».</li>
+      <li><b>Qué tiene que hacer.</b> Pasar, responder, apartar.</li>
+      <li><b>La salida.</b> «Si no quieres recibir estos mensajes, respóndeme BAJA». Y cuando alguien lo pida, sácalo de la lista ese mismo día.</li>
+    </ol>
+    <p>El armador de arriba sigue exactamente esta estructura. Úsalo para el primero y después escribe los tuyos con tu voz.</p>
+    <p>Una prueba rápida antes de mandar: léelo como si fueras el cliente, en la pantalla del celular y con prisa. Si en la primera línea no sabes quién escribe y en la segunda no sabes qué ganas con leerlo, reescríbelo. Y mándatelo primero a ti o a alguien de tu equipo para revisar que el enlace o el número que pusiste funcionen.</p>
+
+    <h2>Cada cuánto mandar una difusión</h2>
+    <p>No hay un número que sirva para todos los negocios, y desconfía de quien te dé uno sin conocer el tuyo. Lo que sí puedes medir con tus propios chats:</p>
+    <ul>
+      <li><b>Respuestas:</b> cuántas personas contestan cada difusión. Si casi nadie responde, el mensaje no les importa.</li>
+      <li><b>Bajas:</b> cuántas piden salir. Si suben, estás mandando de más o a la lista equivocada.</li>
+      <li><b>Visitas después del mensaje:</b> cuántos clientes mencionan el mensaje en caja o en su pedido en los días siguientes.</li>
+    </ul>
+    <p>Anota esos tres números en una libreta o una hoja cada vez que mandes. En dos meses sabrás cuál es tu ritmo.</p>
+
+    <h2>Cinco errores comunes</h2>
+    <ul>
+      <li><b>Agregar a gente que no pidió tus mensajes.</b> Además de molestar, puede terminar en reportes a tu número.</li>
+      <li><b>Mandar solo promociones.</b> Si cada mensaje es una oferta, el cliente aprende a esperar el descuento en lugar de venir.</li>
+      <li><b>Mensajes largos.</b> Si hay que bajar varias pantallas para leerlo, nadie llega al final.</li>
+      <li><b>No contestar las respuestas.</b> Una difusión abre conversaciones; respóndelas como cualquier chat.</li>
+      <li><b>Olvidar al cliente que vuelve.</b> La difusión recuerda que existes, pero lo que trae de vuelta es tener una razón. Por eso conviene mencionar tu programa de lealtad en algunos mensajes, como hace el armador.</li>
+    </ul>
+    <p>¿Quieres un mensaje que sí se espera? Los <a href="/mensajes-de-cumpleanos-para-clientes/">mensajes de cumpleaños</a> son la difusión más personal. Y después de una buena visita, aprovecha para <a href="/como-pedir-resenas-en-google/">pedir una reseña en Google</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Sigue path={path} />
+</Base>
+
+<script>
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const v = (id: string) => (($('#' + id) as HTMLInputElement).value || '').trim();
+const n = (id: string, lo: number, hi: number) => { const x = parseInt(v(id), 10); return Math.min(hi, Math.max(lo, isFinite(x) ? x : lo)); };
+const form = $('#df') as HTMLFormElement, out = $('#df-out'), trans = $('#transicion');
+const campos: Record<string, string[]> = { '1': ['neg'], '2': ['aqui'], '3': ['que', 'det'], '4': ['mes'], '5': ['premio', 'visitas'] };
+let toco = new Set<string>();
+function marcar() {
+  let k = 0;
+  document.querySelectorAll<HTMLElement>('#df .msg[data-p]').forEach((m) => {
+    const ok = toco.has(m.dataset.p!) && campos[m.dataset.p!].every((id) => v(id) !== '');
+    m.classList.toggle('leido', ok); if (ok) k++;
+  });
+  $('#df-nota').textContent = `✓✓ ${k}/5`;
+}
+const SAL: Record<string, string> = { frecuentes: 'Hola, te escribe', perdidos: 'Hola, hace rato no te vemos. Te escribe', todos: 'Hola, te escribe', producto: 'Hola, te escribe' };
+function armar() {
+  const neg = v('neg') || 'tu negocio', aqui = v('aqui'), que = v('que'), det = v('det') || 'tenemos novedades', premio = v('premio') || 'un premio', vis = n('visitas', 2, 30), mes = n('mes', 1, 8);
+  const cuerpo: Record<string, string> = {
+    novedad: `Queríamos contarte primero: ${det}.`,
+    vuelve: `Para tu próxima visita: ${det}.`,
+    recordatorio: `Un recordatorio: ${det}.`,
+    gracias: `Gracias por elegirnos: ${det}.`,
+  };
+  const t = `${SAL[aqui]} ${neg}.\n${cuerpo[que]}\nRecuerda que cada ${vis} visitas te llevas ${premio}.\nSi no quieres recibir estos mensajes, respóndeme BAJA.`;
+  $('#o-msg').textContent = t;
+  $('#o-car').textContent = String(t.length);
+  $('#o-pal').textContent = String(t.split(/\s+/).filter(Boolean).length);
+  $('#o-mes').textContent = String(mes);
+  const dias = Array.from({ length: mes }, (_, i) => 1 + Math.floor((i * 28) / mes));
+  $('#o-dias').textContent = `Días de envío sugeridos en un mes de 4 semanas: ${dias.join(', ')} (${Math.round(28 / mes)} días entre una y otra).`;
+  const nom: Record<string, string> = { frecuentes: 'Frecuentes', perdidos: 'Te extrañamos', todos: 'Clientes', producto: 'Producto' };
+  $('#o-lista').textContent = `Nombre para la lista: «${nom[aqui]} · ${neg}».`;
+  out.hidden = false;
+  $('#t-dato').textContent = `Tu mensaje promete ${premio} cada ${vis} visitas. Para que tu cliente sepa cuántas lleva sin preguntarte, la tarjeta tiene que estar en su celular.`;
+  $('#t-chip').textContent = `${neg} · ${vis} sellos · ${premio}`;
+  trans.hidden = false;
+}
+form.addEventListener('input', (e) => { const id = (e.target as HTMLElement).id; for (const p in campos) if (campos[p].includes(id)) toco.add(p); marcar(); if (!out.hidden) armar(); });
+form.addEventListener('change', (e) => { const id = (e.target as HTMLElement).id; for (const p in campos) if (campos[p].includes(id)) toco.add(p); marcar(); });
+form.addEventListener('submit', (e) => { e.preventDefault(); toco = new Set(Object.keys(campos)); marcar(); armar(); out.scrollIntoView({ block: 'start' }); });
+async function copiar(t: string, b: HTMLElement) { try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecciona y copia'; } }
+$('#o-copiar').addEventListener('click', () => copiar($('#o-msg').textContent || '', $('#o-copiar')));
+$('#t-copiar').addEventListener('click', () => copiar($('#t-chip').textContent || '', $('#t-copiar')));
+</script>

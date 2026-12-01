@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Chat from '../components/Chat.astro';
+import Copiar from '../components/Copiar.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/mensajes-de-cumpleanos-para-clientes/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Mensajes de cumpleaños', path }];
+const pasos = [
+  { n: 'Junta las fechas', t: 'Pide solo día y mes, nunca el año. Al registrar al cliente o en el primer pedido: «¿Cuándo es tu cumpleaños? Te tenemos un detalle».' },
+  { n: 'Anótalas donde las veas', t: 'Una columna en tu hoja de clientes, una etiqueta por mes en WhatsApp Business o el registro de tu tarjeta de lealtad.' },
+  { n: 'Elige el detalle', t: 'Algo que te cueste poco y se note: un producto pequeño, un extra en su pedido. Que se pueda usar durante varios días, no solo ese día.' },
+  { n: 'Escribe el mensaje', t: 'Su nombre, tu negocio, el detalle y hasta cuándo puede pasar por él. Copia uno de los 12 de abajo y adáptalo.' },
+  { n: 'Manda y anota', t: 'Una vez por semana revisa quién cumple los próximos 7 días y manda los mensajes. Anota quién pasó por su detalle.' },
+];
+const mensajes = {
+  'Cortos': [
+    '¡Feliz cumpleaños, {nombre}! En {negocio} te guardamos {detalle}. Pasa por él cuando quieras esta semana.',
+    '{nombre}, hoy es tu día. Te esperamos en {negocio} con {detalle}, de nuestra parte.',
+    '¡Felicidades, {nombre}! Tu regalo de cumpleaños en {negocio}: {detalle}. Válido hasta el {fecha}.',
+  ],
+  'Cálidos': [
+    'Hola, {nombre}. Gracias por elegirnos tantas veces. Para celebrar tu cumpleaños te tenemos {detalle} en {negocio}. ¡Que tengas un gran año!',
+    '{nombre}, en {negocio} nos alegra que formes parte de los de siempre. Feliz cumpleaños: pasa por {detalle} cuando quieras antes del {fecha}.',
+    'Feliz cumpleaños, {nombre}. Un año más y nos sigue dando gusto verte por aquí. Tu detalle: {detalle}. Te esperamos en {negocio}.',
+  ],
+  'Para quien hace tiempo no viene': [
+    'Hola, {nombre}, ¡feliz cumpleaños! Hace rato no te vemos por {negocio}. Te guardamos {detalle} para cuando vuelvas, hasta el {fecha}.',
+    '{nombre}, en tu cumpleaños nos acordamos de ti. Vuelve a {negocio} esta semana y te llevas {detalle}.',
+    '¡Felicidades, {nombre}! Te extrañamos en {negocio}. Para celebrarte: {detalle}, cuando pases antes del {fecha}.',
+  ],
+  'Para negocios que venden por pedido': [
+    'Feliz cumpleaños, {nombre}. En tu próximo pedido a {negocio} va {detalle} de regalo. Solo dinos «es mi cumpleaños».',
+    '{nombre}, ¡felicidades! Si pides esta semana a {negocio}, agregamos {detalle} sin costo.',
+    'Hola, {nombre}. Cumpleaños con regalo: {detalle} en tu pedido a {negocio}, hasta el {fecha}. ¡Felicidades!',
+  ],
+};
+const faq = [
+  { q: '¿Cómo consigo la fecha de cumpleaños de mis clientes?', a: 'Pídela de frente y explica para qué: «¿Cuándo es tu cumpleaños? Te tenemos un detalle». Solo día y mes. Anótala al registrar al cliente en tu tarjeta de lealtad o en tu hoja de clientes.' },
+  { q: '¿Mando el mensaje el día exacto?', a: 'El día exacto es lo ideal, pero si revisas una vez por semana, manda los de toda la semana el lunes y deja el detalle válido varios días. Lo importante es no olvidar a nadie.' },
+  { q: '¿Qué regalo de cumpleaños conviene dar?', a: 'Uno que el cliente valore y a ti te cueste poco a precio de costo, que lo haga volver al local o pedir de nuevo. Un producto pequeño o un extra en su pedido funcionan mejor que un descuento.' },
+  { q: '¿Y si el cliente no quiere recibir mensajes?', a: 'No le mandes nada. Pide permiso al anotar la fecha y respeta a quien diga que no o pida salir de tus mensajes.' },
+];
+---
+<Base
+  title="Mensajes de cumpleaños para clientes: 12 para copiar"
+  description="Cómo felicitar a tus clientes en su cumpleaños: juntar las fechas sin molestar, qué detalle dar y 12 mensajes de cumpleaños para copiar y adaptar."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo mandar mensajes de cumpleaños a tus clientes', pasos.map((p) => ({ name: p.n, text: p.t }))), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <div class="cabeza">
+    <span class="kicker">Tutorial · 5 pasos</span>
+    <h1>Mensajes de cumpleaños para clientes que sí los esperan</h1>
+  </div>
+  <p class="lead">Es el mensaje que nadie silencia. Cinco pasos para que no se te olvide ningún cumpleaños y doce textos listos para copiar.</p>
+
+  <section class="tool" aria-label="Tutorial en chat">
+    <Chat titulo="cumpleaños de clientes" pasos={pasos} id="chat-cumple" />
+  </section>
+
+  <article class="prosa">
+    <h2>Por qué funciona el mensaje de cumpleaños</h2>
+    <p>Porque es el único mensaje de un negocio que la mayoría de la gente recibe con gusto. No vende nada nuevo: recuerda que existes, demuestra que conoces a tu cliente y le da una razón concreta para volver esa semana. Y como llega una vez al año, no cansa.</p>
+    <p>Además se ve en tus números: si anotas quién pasó por su detalle, sabes cuántos clientes trajo de vuelta cada mes. Esa cuenta la haces tú, con tu libreta, sin estadísticas ajenas.</p>
+
+    <h2>Paso 1: juntar las fechas sin incomodar</h2>
+    <p>La fecha se pide, no se adivina. Tres momentos naturales para hacerlo:</p>
+    <ul>
+      <li><b>Al registrar al cliente en tu tarjeta de lealtad.</b> Es el momento en que ya está dando sus datos y entiende para qué.</li>
+      <li><b>En el primer pedido por chat.</b> Al final: «Último dato: ¿cuándo es tu cumpleaños? Te tenemos un detalle ese día».</li>
+      <li><b>En el mostrador, con un cartel.</b> «¿Cumples este mes? Dinos y te damos un detalle».</li>
+    </ul>
+    <p>Pide solo día y mes. El año no te sirve y hay clientes a quienes no les gusta darlo.</p>
+
+    <h2>Paso 2: dónde anotarlas</h2>
+    <p>Elige un solo lugar y úsalo siempre:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Dónde</th><th>A favor</th><th>Ojo con</th></tr></thead>
+      <tbody>
+        <tr><td>Hoja de cálculo</td><td>Puedes ordenar por mes y filtrar la semana.</td><td>Hay que acordarse de abrirla.</td></tr>
+        <tr><td>Etiquetas de WhatsApp Business</td><td>Una etiqueta por mes, a la vista en el chat.</td><td>No te dice el día exacto.</td></tr>
+        <tr><td>Registro de tu tarjeta de lealtad</td><td>La fecha queda junto a las visitas del cliente.</td><td>Revisa qué datos guarda tu herramienta.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Si ya usas WhatsApp Business, el tutorial de <a href="/whatsapp-business-para-fidelizar-clientes/">WhatsApp Business para fidelizar clientes</a> explica cómo ordenar tus etiquetas.</p>
+
+    <h2>Paso 3: qué detalle regalar</h2>
+    <p>El mejor regalo de cumpleaños cumple tres condiciones: el cliente lo quiere, a ti te cuesta poco a precio de costo y lo obliga a volver para recogerlo. Ideas por tipo de negocio:</p>
+    <ul>
+      <li><b>Cafetería o panadería:</b> una bebida o un pan dulce.</li>
+      <li><b>Restaurante:</b> el postre de la casa para el cumpleañero.</li>
+      <li><b>Barbería o salón:</b> un servicio corto extra en su siguiente cita.</li>
+      <li><b>Tienda por pedido:</b> un producto pequeño dentro de su próximo pedido.</li>
+    </ul>
+    <p class="ojo">Cuenta de ejemplo, en tu moneda: si el detalle te cuesta 20 de producir y en un mes tienes 15 cumpleaños, el costo máximo del mes es 15 × 20 = 300, y solo lo pagas por quien sí vuelve. Haz la cuenta con tu costo y tus clientes.</p>
+
+    <h2>Paso 4: 12 mensajes de cumpleaños para copiar</h2>
+    <p>Cambia lo que está entre llaves: <b>{'{nombre}'}</b>, <b>{'{negocio}'}</b>, <b>{'{detalle}'}</b> y <b>{'{fecha}'}</b>. Léelos en voz alta antes de mandar: si no suenan a ti, cámbialos.</p>
+    {Object.entries(mensajes).map(([grupo, lista]) => (
+      <>
+        <h3>{grupo}</h3>
+        <ul class="copiables">
+          {lista.map((m) => <li><span>{m}</span><button type="button" class="btn sec mini" data-copiar>Copiar</button></li>)}
+        </ul>
+      </>
+    ))}
+
+    <h2>Paso 5: la rutina de los lunes</h2>
+    <p>Cinco minutos a la semana bastan. Cada lunes:</p>
+    <ol class="pasos">
+      <li>Filtra los cumpleaños de los próximos 7 días.</li>
+      <li>Manda el mensaje a cada uno, con su nombre. Uno por uno, no en difusión: es personal.</li>
+      <li>Anota en la misma hoja quién pasó por su detalle.</li>
+    </ol>
+    <p>Al final de cada mes, cuenta cuántos de los que felicitaste volvieron. Ese número, comparado mes con mes, te dice si el detalle funciona.</p>
+
+    <h2>Errores que hacen que el mensaje no funcione</h2>
+    <ul>
+      <li><b>Mandarlo en una difusión genérica.</b> «Felicidades a todos los que cumplen este mes» no es un mensaje de cumpleaños. Para las difusiones de siempre, usa las <a href="/listas-de-difusion-whatsapp-business/">listas de difusión</a>.</li>
+      <li><b>Un detalle que vence el mismo día.</b> Si cae en domingo y no abres, el regalo no sirve.</li>
+      <li><b>Pedir algo a cambio.</b> El cumpleaños no es el momento para pedir una reseña. Eso va después de una buena visita: <a href="/como-pedir-resenas-en-google/">así se pide una reseña</a>.</li>
+      <li><b>Olvidar a unos sí y a otros no.</b> Si un cliente se entera de que a otro lo felicitaste y a él no, sale peor que no felicitar a nadie. Por eso la rutina.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="mensajes-de-cumpleanos-para-clientes" titulo="El cumpleaños, junto a las visitas de tu cliente" id="siguiente">
+    <p slot="dato" class="dato">El paso 2 es el que más se pierde: fechas en un cuaderno, visitas en una tarjeta de papel. Cuando la tarjeta de lealtad vive en el celular del cliente, sabes quién vuelve y a quién escribirle.</p>
+  </Transicion>
+
+  <Sigue path={path} />
+  <Copiar />
+</Base>

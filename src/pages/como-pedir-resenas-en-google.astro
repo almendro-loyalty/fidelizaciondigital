@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Chat from '../components/Chat.astro';
+import Copiar from '../components/Copiar.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/como-pedir-resenas-en-google/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cómo pedir reseñas en Google', path }];
+const pasos = [
+  { n: 'Pídela el mismo día', t: 'Cuando el cliente acaba de tener una buena experiencia: al entregar el pedido, al despedirlo, al recibir un «gracias».' },
+  { n: 'Manda el enlace directo', t: 'No le pidas que busque tu negocio: mándale el enlace que abre la ventana para escribir la reseña.' },
+  { n: 'Hazlo fácil de contestar', t: 'Una pregunta concreta ayuda: «¿qué fue lo que más te gustó?». Sin guion y sin decirle qué calificación poner.' },
+  { n: 'Responde todas', t: 'Las buenas con un gracias personal; las malas con calma, en público y ofreciendo resolver por privado.' },
+  { n: 'Vuelve a pedir', t: 'Haz que pedir la reseña sea parte de la rutina, no una campaña de un día.' },
+];
+const pedidos = [
+  'Gracias por tu compra, {nombre}. Si te gustó, nos ayudas mucho con una reseña en Google: {enlace}. Toma un minuto.',
+  '¡Qué bueno que te gustó, {nombre}! ¿Nos cuentas en Google qué fue lo que más te gustó? Aquí está el enlace directo: {enlace}',
+  'Hola, {nombre}. Somos {negocio}. Tu opinión le sirve a otros clientes para conocernos. Si tienes un minuto: {enlace}. ¡Gracias!',
+];
+const respuestas = [
+  'Gracias, {nombre}. Nos alegra que te haya gustado el {producto}. Te esperamos pronto.',
+  'Lamentamos lo que pasó, {nombre}. No es lo que queremos para nadie. Escríbenos a {contacto} para resolverlo contigo.',
+];
+const faq = [
+  { q: '¿Dónde consigo el enlace directo para pedir reseñas?', a: 'En tu perfil de empresa de Google hay una opción para compartir un enlace o código para pedir reseñas. Su nombre y lugar en el menú cambian; si no la encuentras, búscala en la ayuda del perfil de empresa de Google.' },
+  { q: '¿Puedo dar un premio a cambio de una reseña?', a: 'Revisa antes las políticas de contenido de las reseñas de Google: limitan ofrecer incentivos a cambio de opiniones y pueden quitar las reseñas que no las cumplan. Lo seguro es pedirla sin dar nada a cambio.' },
+  { q: '¿Qué hago con una reseña injusta?', a: 'Respóndela con calma y en público, sin discutir. Si crees que viola las políticas, la ayuda del perfil de empresa explica cómo reportarla.' },
+];
+---
+<Base
+  title="Cómo pedir reseñas en Google a tus clientes: tutorial"
+  description="Cómo pedir reseñas en Google sin incomodar: cuándo pedirlas, el enlace directo, 3 mensajes para copiar y cómo responder las buenas y las malas."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo pedir reseñas en Google', pasos.map((p) => ({ name: p.n, text: p.t }))), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <div class="cabeza">
+    <span class="kicker">Tutorial · 5 pasos</span>
+    <h1>Cómo pedir reseñas en Google sin que se sienta raro</h1>
+  </div>
+  <p class="lead">El cliente contento casi nunca deja reseña sola. Hay que pedirla, en el momento justo y con el enlace en la mano.</p>
+
+  <section class="tool" aria-label="Tutorial en chat">
+    <Chat titulo="reseñas en Google" pasos={pasos} id="chat-resenas" />
+  </section>
+
+  <article class="prosa">
+    <h2>Por qué pedir reseñas es parte de fidelizar</h2>
+    <p>Una reseña hace dos cosas. Le muestra a un cliente nuevo que otros ya confiaron en ti. Y al que la escribe lo compromete un poco más con tu negocio: acaba de decir en público que le gustas. Es difícil olvidar el lugar del que uno mismo habló bien.</p>
+
+    <h2>Cuándo pedirla</h2>
+    <ul>
+      <li><b>Justo después de un buen momento:</b> al entregar el pedido, cuando el cliente dice «gracias, estaba buenísimo», cuando resuelves un problema a su favor.</li>
+      <li><b>A clientes que ya volvieron:</b> quien viene seguido tiene más que contar y más ganas de ayudarte.</li>
+      <li><b>No en medio de un problema</b> ni en el mensaje de cumpleaños: ahí no toca.</li>
+    </ul>
+
+    <h2>El enlace directo</h2>
+    <p>Pedir «búscanos en Google y déjanos una reseña» es pedirle tres pasos de más. Tu perfil de empresa de Google tiene una opción para compartir un enlace que abre directo la ventana de reseñas. Búscala en tu perfil (el nombre del menú cambia; si no la ves, la ayuda del perfil de empresa explica dónde está), cópiala y guárdala como <a href="/whatsapp-business-para-fidelizar-clientes/">respuesta rápida en WhatsApp Business</a>.</p>
+    <p>En el local, puedes imprimir ese enlace como código QR junto a la caja con una frase: «¿Te gustó? Cuéntalo aquí».</p>
+
+    <h2>Tres mensajes para pedirla</h2>
+    <ul class="copiables">
+      {pedidos.map((m) => <li><span>{m}</span><button type="button" class="btn sec mini" data-copiar>Copiar</button></li>)}
+    </ul>
+    <div class="ojo"><b>Sin premios a cambio.</b> Las políticas de reseñas de Google limitan ofrecer incentivos por opinar y pueden quitar las reseñas que no las cumplan. Léelas en la ayuda de Google antes de cualquier campaña. Pide la reseña sin dar nada a cambio y sin sugerir la calificación.</div>
+
+    <h2>Cómo responder</h2>
+    <p>Responder todas, buenas y malas, le muestra a quien lee que hay alguien detrás del negocio.</p>
+    <ul class="copiables">
+      {respuestas.map((m) => <li><span>{m}</span><button type="button" class="btn sec mini" data-copiar>Copiar</button></li>)}
+    </ul>
+    <p>Ante una mala reseña: lee dos veces, espera a estar tranquilo, agradece, reconoce lo que sí falló y lleva la solución a un canal privado. Nunca discutas en público ni reveles datos del cliente.</p>
+
+    <h2>Cómo saber si está funcionando</h2>
+    <p>Anota cada semana cuántas veces pediste la reseña y cuántas reseñas nuevas aparecieron en tu perfil. No compares con otros negocios: compara tu semana con la anterior. Si pides mucho y llegan pocas, revisa el momento en que pides y que el enlace funcione desde un celular.</p>
+    <p>Las reseñas atraen al cliente nuevo; para que vuelva, combina este tutorial con las <a href="/listas-de-difusion-whatsapp-business/">listas de difusión</a> y una <a href="/tarjeta-de-lealtad-en-el-celular/">tarjeta de lealtad en el celular</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="como-pedir-resenas-en-google" titulo="Que el cliente de la reseña vuelva" id="siguiente">
+    <p slot="dato" class="dato">La reseña trae clientes nuevos. Lo que hace que regresen es una razón visible, y esa razón funciona mejor en su celular que en un papel.</p>
+  </Transicion>
+
+  <Sigue path={path} />
+  <Copiar />
+</Base>

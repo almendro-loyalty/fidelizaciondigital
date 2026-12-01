@@ -1,0 +1,30 @@
+---
+// Tutorial en forma de chat: cada paso es un mensaje que se marca como leído (✓✓).
+interface Props { titulo: string; pasos: { n: string; t: string }[]; id: string }
+const { titulo, pasos, id } = Astro.props;
+---
+<div class="fono chat-tut" id={id} data-total={pasos.length}>
+  <span class="nota" aria-live="polite"><span class="cuenta">✓✓ 0/{pasos.length}</span></span>
+  <div class="fono-top"><i aria-hidden="true">✓</i>Tutorial · {titulo}</div>
+  <ol class="chat">
+    {pasos.map((p, i) => (
+      <li class="msg">
+        <b class="n">Paso {i + 1}: {p.n}</b>
+        <Fragment set:html={p.t} />
+        <span class="meta"><button type="button" class="listo">Hecho</button><i class="tic" aria-label="Leído">✓✓</i></span>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+document.querySelectorAll<HTMLElement>('.chat-tut').forEach((f) => {
+  const total = f.dataset.total, c = f.querySelector('.cuenta') as HTMLElement;
+  f.querySelectorAll<HTMLButtonElement>('.listo').forEach((b) => b.addEventListener('click', () => {
+    b.closest('.msg')?.classList.add('leido');
+    const n = f.querySelectorAll('.msg.leido').length;
+    c.textContent = `✓✓ ${n}/${total}`;
+    const next = f.querySelector<HTMLButtonElement>('.msg:not(.leido) .listo');
+    if (next) next.focus({ preventScroll: true });
+  }));
+});
+</script>

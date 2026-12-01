@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import { TUTORIALES } from '../data/site';
+---
+<Base
+  title="Fidelización digital de clientes, paso a paso | Doble Check"
+  description="Listas de difusión de WhatsApp Business, reseñas en Google, mensajes de cumpleaños y tarjeta en el celular: tutoriales de fidelización que aplicas hoy."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <div class="txt">
+      <span class="kicker">Que tu cliente vuelva sin tener que rogarle</span>
+      <h1>Fidelización digital de clientes: tutoriales que se aplican hoy</h1>
+      <p>Para negocios que venden por WhatsApp y redes. Cada tutorial es una conversación: un paso por mensaje, y lo marcas como hecho cuando ya lo hiciste.</p>
+      <a class="btn" href="/listas-de-difusion-whatsapp-business/">Empezar por las listas de difusión</a>
+    </div>
+    <div class="fono" aria-label="Vista de un tutorial en forma de chat">
+      <span class="nota" aria-hidden="true">✓✓ 3/5</span>
+      <div class="fono-top"><i aria-hidden="true">✓</i>Tutorial · reseñas en Google</div>
+      <ul class="chat">
+        <li class="msg leido">Paso 1: pide la reseña el mismo día de la compra <span class="meta"><i class="tic">✓✓</i></span></li>
+        <li class="msg leido">Paso 2: manda el enlace directo, no el nombre del local <span class="meta"><i class="tic">✓✓</i></span></li>
+        <li class="msg me">¿Y si me deja una mala? <span class="meta"><i class="tic">✓✓</i></span></li>
+        <li class="msg leido">Paso 3: respóndela con calma y en público. <a href="/como-pedir-resenas-en-google/">Te enseño cómo</a> <span class="meta"><i class="tic">✓✓</i></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="tuts-h">
+    <h2 id="tuts-h">Listas de difusión de WhatsApp Business y cuatro tutoriales más</h2>
+    <p class="lead">Cinco tutoriales cortos. Empieza por el que te resuelva algo esta semana; ninguno depende de otro.</p>
+    <ul class="tuts">
+      {TUTORIALES.map((t) => (
+        <li><a href={t.href}><span class="pz" aria-hidden="true">✓✓ {t.p} pasos</span><b>{t.t}</b>{t.d} <i>Ver el tutorial →</i></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="prosa" aria-labelledby="que-h">
+    <h2 id="que-h">Qué es la fidelización digital de clientes</h2>
+    <p>Es lo mismo que hace el dueño que saluda por su nombre al cliente de siempre, pero con las herramientas que ya tienes en el celular: un mensaje cuando hay algo que vale la pena contar, una felicitación en su cumpleaños, una reseña que le pides en el momento justo y una tarjeta de lealtad que no se queda en otra cartera.</p>
+    <p>No hace falta una agencia ni un sistema caro. Hace falta constancia y no molestar: pocos mensajes, bien pensados, a la gente correcta.</p>
+
+    <h2>Cómo funcionan los tutoriales</h2>
+    <ul>
+      <li><b>Un paso por mensaje.</b> Lees, lo haces en tu negocio y tocas «Hecho». La notita amarilla lleva la cuenta: ✓✓ 3/5.</li>
+      <li><b>Mensajes listos para copiar.</b> Donde hace falta un texto, te lo damos para que lo adaptes a tu forma de hablar.</li>
+      <li><b>Sin datos inventados.</b> Las apps cambian sus opciones y sus límites. Cuando algo depende de eso, te decimos dónde comprobarlo: en la propia app o en su centro de ayuda.</li>
+    </ul>
+
+    <h2>¿Por dónde empiezo?</h2>
+    <ul>
+      <li><b>Si vendes por WhatsApp:</b> ordena tu cuenta con el tutorial de <a href="/whatsapp-business-para-fidelizar-clientes/">WhatsApp Business para fidelizar clientes</a> y después arma tu primera <a href="/listas-de-difusion-whatsapp-business/">lista de difusión</a>.</li>
+      <li><b>Si tienes local y casi nadie te reseña:</b> sigue <a href="/como-pedir-resenas-en-google/">cómo pedir reseñas en Google</a>.</li>
+      <li><b>Si quieres un detalle que el cliente recuerde:</b> los <a href="/mensajes-de-cumpleanos-para-clientes/">mensajes de cumpleaños</a> traen 12 textos para copiar.</li>
+      <li><b>Si todavía usas tarjeta de papel:</b> pásala al celular con el tutorial <a href="/tarjeta-de-lealtad-en-el-celular/">tu tarjeta de lealtad en el Wallet</a>.</li>
+    </ul>
+  </section>
+
+  <Almendro campaign="home" />
+</Base>

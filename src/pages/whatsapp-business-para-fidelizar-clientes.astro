@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Chat from '../components/Chat.astro';
+import Copiar from '../components/Copiar.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/whatsapp-business-para-fidelizar-clientes/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'WhatsApp Business para fidelizar', path }];
+const pasos = [
+  { n: 'Completa tu perfil', t: 'Nombre del negocio, horario, dirección o zona de entrega y una descripción de una línea. Es lo primero que ve un cliente nuevo.' },
+  { n: 'Escribe tu bienvenida y tu ausencia', t: 'Un saludo automático para quien escribe por primera vez y un mensaje para cuando estás cerrado, que diga a qué hora respondes.' },
+  { n: 'Guarda tus respuestas rápidas', t: 'Las 5 preguntas que más te hacen (horario, precios, entregas, pagos, ubicación), con su respuesta lista.' },
+  { n: 'Etiqueta a tus clientes', t: 'Nuevo, frecuente, hace tiempo no compra, cumpleaños del mes. Así sabes a quién escribirle y qué.' },
+  { n: 'Sigue la rutina semanal', t: 'Veinte minutos a la semana: contesta pendientes, revisa etiquetas y escribe a quien hace tiempo no compra.' },
+];
+const rapidas = [
+  'Hola, gracias por escribirnos. Atendemos de {horario}. ¿En qué te ayudamos?',
+  'Estamos cerrados en este momento. Te respondemos mañana desde las {hora}. Si es un pedido, déjanos qué necesitas y lo apartamos.',
+  'Hacemos entregas en {zona}. Pide antes de las {hora} y te llega el mismo día.',
+  'Gracias por tu compra, {nombre}. Guárdanos como {negocio} para recibir las novedades (son pocas al mes).',
+];
+const faq = [
+  { q: '¿WhatsApp Business es distinto del WhatsApp normal?', a: 'Sí: es la versión pensada para negocios, con perfil de empresa, mensajes automáticos, respuestas rápidas y etiquetas. Las opciones y sus nombres cambian con las versiones; revisa el centro de ayuda oficial si no encuentras alguna.' },
+  { q: '¿Puedo usar el mismo número que ya tengo?', a: 'La app permite pasar un número existente a la versión de negocios, pero antes revisa en su centro de ayuda qué pasa con tus chats y haz una copia de seguridad.' },
+  { q: '¿Cuánto tiempo a la semana necesito?', a: 'Con la cuenta ordenada, unos veinte minutos a la semana para la rutina, además de contestar los mensajes del día.' },
+];
+---
+<Base
+  title="WhatsApp Business para fidelizar clientes: 5 pasos"
+  description="Cómo usar WhatsApp Business para fidelizar clientes: perfil, bienvenida y ausencia, respuestas rápidas, etiquetas y una rutina semanal de 20 minutos."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo usar WhatsApp Business para fidelizar clientes', pasos.map((p) => ({ name: p.n, text: p.t }))), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <div class="cabeza">
+    <span class="kicker">Tutorial · 5 pasos</span>
+    <h1>WhatsApp Business para fidelizar clientes, sin vivir pegado al celular</h1>
+  </div>
+  <p class="lead">Si vendes por chat, tu WhatsApp es tu mostrador. Estos cinco pasos lo ordenan para que el cliente que escribió una vez vuelva a escribir.</p>
+
+  <section class="tool" aria-label="Tutorial en chat">
+    <Chat titulo="WhatsApp Business ordenado" pasos={pasos} id="chat-wa" />
+  </section>
+
+  <article class="prosa">
+    <h2>Por qué WhatsApp sirve para fidelizar</h2>
+    <p>Porque es donde tu cliente ya conversa con su familia y sus amigos. Un negocio que responde rápido, recuerda lo que el cliente pidió la última vez y le escribe solo cuando tiene algo útil que contar se gana un lugar en esa lista de chats. Fidelizar por WhatsApp no es mandar más mensajes: es que cada mensaje se sienta atendido.</p>
+    <div class="ojo"><b>Antes de empezar:</b> las opciones de WhatsApp Business (y dónde están en el menú) cambian con las versiones. Si un paso no coincide con lo que ves, busca la opción en la configuración de herramientas para la empresa o en el centro de ayuda oficial.</div>
+
+    <h2>Paso 1: un perfil que responde antes que tú</h2>
+    <p>El perfil de empresa contesta las preguntas que nadie quiere hacer por chat. Llena todo lo que la app te permita: horario, dirección o zona de entrega, descripción, enlaces. Si tienes catálogo, sube tus productos más pedidos con foto clara y precio; así el cliente llega a la conversación sabiendo qué quiere.</p>
+
+    <h2>Paso 2: bienvenida y ausencia</h2>
+    <p>El mensaje de bienvenida le dice al cliente nuevo que llegó al lugar correcto. El de ausencia evita el silencio, que es lo que más clientes pierde: si escribe a las 10 de la noche y nadie contesta, le pregunta a otro. Escribe en los dos a qué hora vas a responder y cúmplelo.</p>
+
+    <h2>Paso 3: respuestas rápidas para copiar</h2>
+    <p>Guárdalas en la app con un atajo y cambia lo que está entre llaves:</p>
+    <ul class="copiables">
+      {rapidas.map((m) => <li><span>{m}</span><button type="button" class="btn sec mini" data-copiar>Copiar</button></li>)}
+    </ul>
+    <p>La última es la más importante para fidelizar: si el cliente no te guarda el número, después no le llegan tus <a href="/listas-de-difusion-whatsapp-business/">listas de difusión</a>.</p>
+
+    <h2>Paso 4: etiquetas que te dicen a quién escribir</h2>
+    <p>Con cuatro etiquetas tienes un registro de clientes sin abrir otra herramienta:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Etiqueta</th><th>Cuándo se pone</th><th>Qué haces con ella</th></tr></thead>
+      <tbody>
+        <tr><td>Nuevo</td><td>Primera compra.</td><td>Al mes, le escribes para saber cómo le fue.</td></tr>
+        <tr><td>Frecuente</td><td>Compra seguido.</td><td>Se entera primero de las novedades.</td></tr>
+        <tr><td>Te extrañamos</td><td>Hace tiempo que no compra.</td><td>Un mensaje personal con algo para su próxima visita.</td></tr>
+        <tr><td>Cumple este mes</td><td>Su cumpleaños cae en el mes.</td><td>Le mandas uno de los <a href="/mensajes-de-cumpleanos-para-clientes/">mensajes de cumpleaños</a>.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Paso 5: la rutina de 20 minutos</h2>
+    <ol class="pasos">
+      <li><b>5 minutos:</b> contesta todo lo pendiente, incluso un «gracias, ya lo vimos».</li>
+      <li><b>5 minutos:</b> mueve etiquetas: quién pasó a frecuente, quién lleva tiempo sin comprar.</li>
+      <li><b>10 minutos:</b> escribe a tres clientes de «te extrañamos», uno por uno, con su nombre.</li>
+    </ol>
+    <p>Una vez al mes, después de una buena compra, aprovecha para <a href="/como-pedir-resenas-en-google/">pedir una reseña en Google</a>.</p>
+
+    <h2>Lo que WhatsApp no resuelve solo</h2>
+    <p>WhatsApp te ayuda a conversar, pero no lleva la cuenta de cuántas veces vino cada cliente ni le da una razón visible para volver. Para eso está el programa de lealtad. Si hoy lo llevas en una tarjeta de papel, el tutorial de la <a href="/tarjeta-de-lealtad-en-el-celular/">tarjeta de lealtad en el celular</a> te muestra cómo pasarlo al Wallet.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="whatsapp-business-para-fidelizar-clientes" titulo="El chat conversa; la tarjeta lleva la cuenta" id="siguiente">
+    <p slot="dato" class="dato">Tus etiquetas te dicen a quién escribir. La tarjeta en el celular le dice a tu cliente cuánto le falta para su premio.</p>
+  </Transicion>
+
+  <Sigue path={path} />
+  <Copiar />
+</Base>

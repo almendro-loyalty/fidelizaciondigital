@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Chat from '../components/Chat.astro';
+import Transicion from '../components/Transicion.astro';
+import Almendro from '../components/Almendro.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/tarjeta-de-lealtad-en-el-celular/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Tarjeta de lealtad en el celular', path }];
+const pasos = [
+  { n: 'Decide la regla y el premio', t: 'Cuántos sellos pide la tarjeta y qué recibe tu cliente al completarla. Si ya tienes tarjeta de papel, empieza con la misma regla.' },
+  { n: 'Crea tu tarjeta en Almendro', t: 'Pones tu logo y tu premio. La creas en 47 segundos.' },
+  { n: 'Pon el QR a la vista', t: 'Imprímelo junto a la caja. Si vendes por chat, compártelo en tus mensajes y en tu estado.' },
+  { n: 'Tu cliente la guarda', t: 'Escanea el QR y la tarjeta queda en su Apple Wallet o Google Wallet, sin descargar ninguna app.' },
+  { n: 'Sella y escríbele', t: 'Sellas con un toque en cada visita, ves quién vuelve y quién dejó de venir, y le mandas una notificación cuando quieres que vuelva.' },
+];
+const faq = [
+  { q: '¿Mi cliente tiene que descargar una app?', a: 'Con Almendro, no: la tarjeta se guarda en Apple Wallet o Google Wallet, que ya vienen en el celular.' },
+  { q: '¿Qué hago con las tarjetas de papel que ya repartí?', a: 'Respétalas. Una forma simple: el cliente termina su tarjeta de papel, canjea su premio y desde ahí sigue con la del celular. Anúncialo en caja con anticipación.' },
+  { q: '¿Cuánto cuesta?', a: 'Almendro cuesta menos de $1 al día y lo puedes probar 7 días gratis, sin tarjeta de crédito.' },
+];
+---
+<Base
+  title="Tarjeta de lealtad en el celular: tutorial del Wallet"
+  description="Tutorial para pasar tu tarjeta de lealtad al celular de tus clientes: regla y premio, QR junto a la caja, Apple Wallet o Google Wallet sin app y sellos."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo tener tu tarjeta de lealtad en el celular de tus clientes', pasos.map((p) => ({ name: p.n, text: p.t }))), faqLd(faq)]}
+  sticky
+>
+  <Migas items={migas} />
+  <div class="cabeza">
+    <span class="kicker">Tutorial · 5 pasos · hecho con Almendro</span>
+    <h1>Tu tarjeta de lealtad en el Wallet, de principio a fin</h1>
+  </div>
+  <p class="lead">El tutorial que nos piden más: dejar la tarjeta de papel y que la tarjeta de lealtad viva en el celular del cliente. Lo hacemos con Almendro, la que recomendamos.</p>
+
+  <section class="tool" aria-label="Tutorial en chat">
+    <Chat titulo="tu tarjeta en el Wallet" pasos={pasos} id="chat-wallet" />
+  </section>
+
+  <article class="prosa">
+    <h2>Por qué pasar la tarjeta al celular</h2>
+    <p>Si vendes por WhatsApp y redes, tu cliente ya vive en el celular: ahí te escribe, ahí te paga, ahí ve tus novedades. La tarjeta de lealtad de papel es lo único que se quedó afuera, y es justo lo que se pierde. En la tarjeta del celular el cliente ve cuántos sellos lleva sin preguntarte, y tú sabes quién vuelve.</p>
+
+    <h2>Antes de empezar: tres decisiones</h2>
+    <ol class="pasos">
+      <li><b>La regla.</b> Cuántos sellos y por qué: por visita, por compra o por pedido. Una frase que quien cobra pueda decir en caja.</li>
+      <li><b>El premio.</b> Algo que tu cliente quiera y a ti te cueste poco a precio de costo. Haz la cuenta: costo del premio ÷ sellos que pide = lo que te cuesta cada visita.</li>
+      <li><b>Quién lo ofrece.</b> La persona que cobra pregunta «¿ya tienes tu tarjeta?» en cada venta, sobre todo el primer mes.</li>
+    </ol>
+    <p class="ojo">Cuenta de ejemplo, en tu moneda: un premio que te cuesta 30 con una tarjeta de 10 sellos te cuesta 30 ÷ 10 = 3 por visita, y solo lo pagas cuando el cliente ya volvió diez veces.</p>
+
+    <h2>Cómo la guarda tu cliente</h2>
+    <p>Escanea el QR con la cámara del celular y la tarjeta queda en su Apple Wallet o Google Wallet. No tiene que descargar ninguna app ni crear una contraseña. Desde ese momento la lleva siempre consigo, en el mismo lugar donde guarda sus otras tarjetas.</p>
+    <p>Si vendes por chat, manda el enlace o el QR en el mensaje de confirmación del pedido; el tutorial de <a href="/whatsapp-business-para-fidelizar-clientes/">WhatsApp Business para fidelizar clientes</a> te ayuda a guardarlo como respuesta rápida.</p>
+
+    <h2>En cada visita</h2>
+    <p>Sellas con un toque. Cuando el cliente completa la tarjeta, le entregas su premio. Y como ves quién vuelve y quién dejó de venir, sabes a quién escribirle: con una notificación a su celular o con un mensaje personal.</p>
+
+    <h2>Cómo combinarla con los otros tutoriales</h2>
+    <ul>
+      <li>En tus <a href="/listas-de-difusion-whatsapp-business/">listas de difusión</a>, recuerda de vez en cuando cuántos sellos pide el premio.</li>
+      <li>En el <a href="/mensajes-de-cumpleanos-para-clientes/">mensaje de cumpleaños</a>, invita a pasar por el detalle y a sellar.</li>
+      <li>Al cliente que completó su tarjeta y está contento, pídele una <a href="/como-pedir-resenas-en-google/">reseña en Google</a>.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="transicion" titulo="Papel contra celular, lado a lado" id="transicion">
+    <p slot="dato" class="dato">Si todavía repartes tarjetas de papel, esto es lo que cambia:</p>
+  </Transicion>
+
+  <Almendro campaign="transicion" ampliada />
+
+  <Sigue path={path} />
+</Base>

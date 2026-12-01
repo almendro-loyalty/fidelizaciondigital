@@ -1,0 +1,6 @@
+<script>
+document.querySelectorAll<HTMLButtonElement>('button[data-copiar]').forEach((b) => b.addEventListener('click', async () => {
+  const t = b.parentElement?.querySelector('span')?.textContent || '';
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecciona y copia'; }
+}));
+</script>
