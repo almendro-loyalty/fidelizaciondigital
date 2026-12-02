@@ -81,7 +81,7 @@ const faq = [
     </form>
   </section>
 
-  <Transicion campaign="listas-de-difusion-whatsapp-business" titulo="Tu difusión ya invita a volver. ¿Dónde lleva la cuenta tu cliente?" id="transicion" oculto>
+  <Transicion titulo="Tu difusión ya invita a volver. ¿Dónde lleva la cuenta tu cliente?" id="transicion" oculto>
     <p slot="dato" class="dato" id="t-dato"></p>
     <Fragment slot="chip">
       <p class="aim">Usa estos datos en el registro:</p>
@@ -188,6 +188,7 @@ function armar() {
   $('#t-dato').textContent = `Tu mensaje promete ${premio} cada ${vis} visitas. Para que tu cliente sepa cuántas lleva sin preguntarte, la tarjeta tiene que estar en su celular.`;
   $('#t-chip').textContent = `${neg} · ${vis} sellos · ${premio}`;
   trans.hidden = false;
+  document.dispatchEvent(new CustomEvent('alm:resultado'));
 }
 form.addEventListener('input', (e) => { const id = (e.target as HTMLElement).id; for (const p in campos) if (campos[p].includes(id)) toco.add(p); marcar(); if (!out.hidden) armar(); });
 form.addEventListener('change', (e) => { const id = (e.target as HTMLElement).id; for (const p in campos) if (campos[p].includes(id)) toco.add(p); marcar(); });

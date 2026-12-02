@@ -21,6 +21,7 @@ document.querySelectorAll<HTMLElement>('.chat-tut').forEach((f) => {
   const total = f.dataset.total, c = f.querySelector('.cuenta') as HTMLElement;
   f.querySelectorAll<HTMLButtonElement>('.listo').forEach((b) => b.addEventListener('click', () => {
     b.closest('.msg')?.classList.add('leido');
+    document.dispatchEvent(new CustomEvent('alm:resultado'));
     const n = f.querySelectorAll('.msg.leido').length;
     c.textContent = `✓✓ ${n}/${total}`;
     const next = f.querySelector<HTMLButtonElement>('.msg:not(.leido) .listo');
