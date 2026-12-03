@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Chat from '../components/Chat.astro';
+import Copiar from '../components/Copiar.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/como-usar-whatsapp-business/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cómo usar WhatsApp Business', path }];
+// Ejemplo lleno: «Florería Lirio» es un negocio de ejemplo.
+const cp = (t: string) => `<ul class="copiables"><li><span>${t}</span><button type="button" class="btn sec mini" data-copiar>Copiar</button></li></ul>`;
+const pasos = [
+  { n: 'Arma tu perfil de empresa', t: 'Nombre, categoría, horario, dirección o zona de entrega y una descripción de una línea. Ejemplo de Florería Lirio:' + cp('Florería Lirio · Ramos y arreglos para regalar. Entregas en el barrio el mismo día si pides antes de las 2 p. m. Lunes a sábado, de 9 a 7.'), plano: 'Nombre, categoría, horario, dirección o zona de entrega y una descripción de una línea.' },
+  { n: 'Sube tu catálogo', t: 'Empieza con tus 5 productos más pedidos: foto clara, nombre, precio y una línea. Ejemplo:' + cp('Ramo del día · Flores de temporada envueltas en papel kraft. Pregunta por los colores de hoy.'), plano: 'Empieza con tus 5 productos más pedidos: foto clara, nombre, precio y una línea.' },
+  { n: 'Escribe tu bienvenida', t: 'Le llega a quien te escribe por primera vez o después de un tiempo. Ejemplo:' + cp('¡Hola! Gracias por escribir a Florería Lirio. Mira nuestro catálogo o cuéntanos para quién es el ramo y te ayudamos a elegir.'), plano: 'Le llega a quien te escribe por primera vez o después de un tiempo.' },
+  { n: 'Escribe tu mensaje de ausencia', t: 'Se manda solo fuera de tu horario. Di a qué hora respondes. Ejemplo:' + cp('Estamos cerrados en este momento. Te respondemos mañana desde las 9. Si es para una fecha especial, déjanos el día y la dirección y lo apartamos.'), plano: 'Se manda solo fuera de tu horario. Di a qué hora respondes.' },
+  { n: 'Pon etiquetas', t: 'Cuatro bastan para empezar: <b>Nuevo</b>, <b>Pedido pendiente</b>, <b>Frecuente</b> y <b>Te extrañamos</b>.', plano: 'Cuatro bastan para empezar: Nuevo, Pedido pendiente, Frecuente y Te extrañamos.' },
+  { n: 'Guarda tus respuestas rápidas', t: 'Las preguntas que más te hacen, con un atajo. Ejemplo para el atajo /entrega:' + cp('Entregamos en el barrio y alrededores. Si pides antes de las 2 p. m., llega el mismo día.'), plano: 'Las preguntas que más te hacen, con un atajo.' },
+  { n: 'Prepara tu primera difusión', t: 'Elige a tus clientes con etiqueta <b>Frecuente</b> y arma una lista. Solo reciben tus mensajes quienes guardaron tu número.', plano: 'Elige a tus clientes con etiqueta Frecuente y arma una lista. Solo reciben tus mensajes quienes guardaron tu número.' },
+];
+const faq = [
+  { q: '¿WhatsApp Business cuesta?', a: 'La app de WhatsApp Business se descarga gratis. Las opciones de pago y sus condiciones cambian; revisa el centro de ayuda oficial antes de contratar algo.' },
+  { q: '¿Puedo tener WhatsApp y WhatsApp Business en el mismo celular?', a: 'Sí, cada una con su propio número. Si quieres pasar tu número actual a la versión de negocios, revisa antes en el centro de ayuda qué pasa con tus chats y haz una copia de seguridad.' },
+  { q: '¿Florería Lirio es un negocio real?', a: 'No. Es un negocio de ejemplo para que veas los textos llenos. Cámbialos por los de tu negocio.' },
+];
+---
+<Base
+  title="Cómo usar WhatsApp Business: tutorial en chat, 7 pasos"
+  description="Cómo usar WhatsApp Business paso a paso, contado como un chat: perfil, catálogo, bienvenida, ausencia, etiquetas, respuestas rápidas y difusión."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo usar WhatsApp Business', pasos.map((p) => ({ name: p.n, text: p.plano }))), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <div class="cabeza">
+    <span class="kicker">Tutorial · 7 pasos</span>
+    <h1>Cómo usar WhatsApp Business, mensaje por mensaje</h1>
+  </div>
+  <p class="lead">Cómo usar WhatsApp Business, contado como lo que es: un chat. Cada paso es un mensaje con el ejemplo de Florería Lirio, un negocio de ejemplo, ya escrito para que lo copies y lo cambies por el tuyo. Cuando lo hagas, toca «Hecho».</p>
+
+  <section class="tool" aria-label="Tutorial en chat">
+    <Chat titulo="WhatsApp Business de cero" pasos={pasos} id="chat-uso" />
+  </section>
+
+  <article class="prosa">
+    <div class="ojo"><b>Antes de empezar:</b> las opciones de WhatsApp Business (y dónde están en el menú) cambian con las versiones. Si un paso no coincide con lo que ves, búscalo en las herramientas para la empresa o en el centro de ayuda oficial.</div>
+
+    <h2>¿Qué es WhatsApp Business y en qué se diferencia de WhatsApp?</h2>
+    <p>WhatsApp Business es la versión de WhatsApp pensada para negocios. Se ve casi igual, pero agrega lo que un negocio necesita para atender por chat sin perderse: un perfil de empresa con horario y dirección, un catálogo de productos, mensajes que se mandan solos (bienvenida y ausencia), respuestas rápidas y etiquetas para ordenar a tus clientes. El WhatsApp normal sirve para conversar; el de negocios sirve para atender.</p>
+
+    <h2>¿Cómo configurar WhatsApp Business por primera vez?</h2>
+    <p>Descarga la app WhatsApp Business desde la tienda de tu celular, verifica tu número con el código que te llega y escribe el nombre de tu negocio tal como lo buscan tus clientes. Elige una categoría y sube tu logo como foto de perfil. Con eso ya puedes recibir mensajes; los siete pasos del chat de arriba hacen que esos mensajes se conviertan en ventas y en clientes que vuelven. Hazlos en orden: cada uno se apoya en el anterior.</p>
+
+    <h2>Perfil de empresa: lo que tu cliente ve primero</h2>
+    <p>Antes de escribirte, el cliente abre tu perfil. Ahí busca tres cosas: si estás abierto, si llegas a su zona y qué vendes. Llena todo lo que la app te permita y escribe la descripción como hablarías en el mostrador, en una línea. El perfil de Florería Lirio responde las tres preguntas sin que nadie tenga que preguntarlas.</p>
+
+    <h2>Catálogo de WhatsApp Business</h2>
+    <p>El catálogo es tu vitrina dentro del chat. No subas todo: empieza con los cinco productos que más te piden, con foto clara y precio. Así el cliente llega a la conversación sabiendo qué quiere y tú contestas menos «¿cuánto cuesta?». Cuando un producto se agota, ocúltalo el mismo día.</p>
+
+    <h2>Mensajes de bienvenida y de ausencia</h2>
+    <p>La bienvenida le dice al cliente nuevo que llegó al lugar correcto y qué hacer después. La ausencia evita lo que más clientes pierde por chat: el silencio. Si alguien escribe a las 10 de la noche y nadie contesta, le pregunta a otro. Escribe en los dos a qué hora vas a responder, y cumple.</p>
+
+    <h2>Etiquetas y respuestas rápidas</h2>
+    <p>Las etiquetas convierten tu lista de chats en un registro de clientes: con una mirada sabes quién tiene un pedido pendiente y quién lleva tiempo sin comprar. Las respuestas rápidas te ahorran escribir veinte veces lo mismo: guarda las cinco preguntas que más te hacen con un atajo corto. Si quieres usar esto para que tus clientes vuelvan, el tutorial de <a href="/whatsapp-business-para-fidelizar-clientes/">WhatsApp Business para fidelizar clientes</a> agrega una rutina de 20 minutos a la semana.</p>
+
+    <h2>Listas de difusión: el siguiente paso</h2>
+    <p>Con la cuenta ordenada, ya puedes escribirle a muchos clientes a la vez sin crear un grupo. Eso son las listas de difusión, y tienen una regla que conviene saber desde hoy: solo reciben tus mensajes quienes guardaron tu número. El paso a paso, con el mensaje listo para copiar, está en el tutorial de <a href="/listas-de-difusion-whatsapp-business/">listas de difusión de WhatsApp Business</a>. Y para tu primera difusión con algo que de verdad le importa al cliente, usa los <a href="/mensajes-de-cumpleanos-para-clientes/">mensajes de cumpleaños para clientes</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion titulo="El chat conversa; la tarjeta lleva la cuenta" id="siguiente">
+    <p slot="dato" class="dato">Tu WhatsApp ya atiende solo. La tarjeta en el celular le dice a tu cliente cuánto le falta para su premio.</p>
+  </Transicion>
+
+  <Sigue path={path} />
+  <Copiar />
+</Base>
